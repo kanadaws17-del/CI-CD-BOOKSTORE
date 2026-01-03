@@ -21,20 +21,8 @@ public class BookRepository {
         return book;
     }
 
-    public Book findById(Long id) {
-        return store.get(id);
-    }
-
-    public Collection<Book> findAll() {
-        return store.values();
-    }
-
-    public void delete(Long id) {
-        store.remove(id);
-    }
-
-    public void clear() {
-        store.clear();
-        idGenerator.set(0);
-    }
+    public Book findById(Long id) { return store.get(id); }
+    public Collection<Book> findAll() { return store.values(); }
+    public void delete(Long id) { store.remove(id); }
+    public void clear() { store.clear(); idGenerator.set(0); }
 }

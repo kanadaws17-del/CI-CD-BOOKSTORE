@@ -12,15 +12,10 @@ import java.util.Collection;
 @RequestMapping("/books")
 public class BookController {
     private final BookService service;
-
-    public BookController(BookService service) {
-        this.service = service;
-    }
+    public BookController(BookService service) { this.service = service; }
 
     @GetMapping
-    public Collection<Book> list() {
-        return service.list();
-    }
+    public Collection<Book> list() { return service.list(); }
 
     @GetMapping("/{id}")
     public ResponseEntity<Book> get(@PathVariable Long id) {

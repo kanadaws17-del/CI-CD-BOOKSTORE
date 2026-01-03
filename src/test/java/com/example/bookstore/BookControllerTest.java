@@ -1,7 +1,7 @@
 package com.example.bookstore;
 
 import com.example.bookstore.model.Book;
-import com.example.bookstore.repository.BookRepository;
+import com.example.bookstore.service.BookService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,11 +24,11 @@ public class BookControllerTest {
     private MockMvc mockMvc;
 
     @MockBean
-    private BookRepository repository;
+    private BookService service;
 
     @BeforeEach
     public void setup() {
-        when(repository.findAll()).thenReturn(Collections.emptyList());
+        when(service.list()).thenReturn(Collections.emptyList());
     }
 
     @Test
@@ -40,7 +40,7 @@ public class BookControllerTest {
     @Test
     public void testCreate() throws Exception {
         Book b = new Book(1L, "Title", "Author");
-        when(repository.save(any(Book.class))).thenReturn(b);
+        when(service.create(any(Book.class))).thenReturn(b);
 
         mockMvc.perform(post("/books")
                 .contentType(MediaType.APPLICATION_JSON)

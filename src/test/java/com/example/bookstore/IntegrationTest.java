@@ -7,6 +7,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 public class IntegrationTest {
     @Test
     void contextLoads() {
-        // Spring context loads and embedded server starts
+        // Verifies Spring context starts
     }
 }
